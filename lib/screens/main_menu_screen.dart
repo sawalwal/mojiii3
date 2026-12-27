@@ -164,6 +164,49 @@ class _MainMenuScreenState extends State<MainMenuScreen>
       backgroundColor: const Color(0xFF1a1a2e),
       body: Stack(
         children: [
+          // Premium candy-night background
+          Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFF17142F),
+                  Color(0xFF292052),
+                  Color(0xFF151329),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: -100,
+            left: -90,
+            child: Container(
+              width: 280,
+              height: 280,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [Color(0x553F51B5), Colors.transparent],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 80,
+            right: -110,
+            child: Container(
+              width: 300,
+              height: 300,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [Color(0x443F267D), Colors.transparent],
+                ),
+              ),
+            ),
+          ),
+
           // Floating emojis background
           ..._floatingEmojis.map((e) => Positioned(
                 left: e.x * size.width,
@@ -504,27 +547,85 @@ class _MainMenuScreenState extends State<MainMenuScreen>
           builder: (context, child) {
             return Transform.translate(
               offset: Offset(0, _logoEmojiAnimation.value),
-              child: EmojiText(
-                EmojiTheme.active.id == 'theme_fruit'
-                    ? '🍓'
-                    : _emojis[_logoEmojiIndex],
-                fontSize: 64,
+              child: Container(
+                width: 112,
+                height: 112,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xFF49317D),
+                      Color(0xFF211B48),
+                    ],
+                  ),
+                  border: Border.all(
+                    color: const Color(0xFFFFD76A).withValues(alpha: 0.8),
+                    width: 2.5,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFFB34DFF).withValues(alpha: 0.35),
+                      blurRadius: 28,
+                      spreadRadius: 3,
+                    ),
+                    BoxShadow(
+                      color: const Color(0xFFFFD76A).withValues(alpha: 0.16),
+                      blurRadius: 12,
+                    ),
+                  ],
+                ),
+                child: Center(
+                  child: EmojiText(
+                    EmojiTheme.active.id == 'theme_fruit'
+                        ? '🍓'
+                        : _emojis[_logoEmojiIndex],
+                    fontSize: 64,
+                  ),
+                ),
               ),
             );
           },
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
+        Stack(
+          children: [
+            Text(
+              'Mojiii3',
+              style: TextStyle(
+                fontSize: 49,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 3,
+                foreground: Paint()
+                  ..style = PaintingStyle.stroke
+                  ..strokeWidth = 3
+                  ..color = const Color(0xFF321B69),
+              ),
+            ),
+            const Text(
+              'Mojiii3',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 49,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 3,
+                shadows: [
+                  Shadow(color: Color(0xFFB34DFF), blurRadius: 22),
+                  Shadow(color: Color(0xFF7C4DFF), blurRadius: 36),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 5),
         const Text(
-          'Mojiii3',
+          'MATCH  •  COMBO  •  FUN',
           style: TextStyle(
-            color: Colors.white,
-            fontSize: 48,
+            color: Color(0xFFFFD76A),
+            fontSize: 11,
             fontWeight: FontWeight.bold,
-            letterSpacing: 4,
-            shadows: [
-              Shadow(color: Color(0xFF9C27B0), blurRadius: 20),
-              Shadow(color: Color(0xFF7C4DFF), blurRadius: 40),
-            ],
+            letterSpacing: 3,
           ),
         ),
       ],
@@ -538,37 +639,56 @@ class _MainMenuScreenState extends State<MainMenuScreen>
     required Color color,
     required VoidCallback onTap,
   }) {
+    final buttonWidth = (MediaQuery.of(context).size.width * 0.78)
+        .clamp(260.0, 360.0)
+        .toDouble();
+
     return GestureDetector(
       key: key,
       onTap: onTap,
       child: Container(
-        width: 220,
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        width: buttonWidth,
+        padding: const EdgeInsets.symmetric(vertical: 18),
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [color, color.withValues(alpha: 0.7)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              color,
+              Color.lerp(color, const Color(0xFF171329), 0.28)!,
+            ],
           ),
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.20),
+            width: 1.2,
+          ),
           boxShadow: [
             BoxShadow(
-              color: color.withValues(alpha: 0.4),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+              color: color.withValues(alpha: 0.32),
+              blurRadius: 20,
+              spreadRadius: 1,
+              offset: const Offset(0, 8),
+            ),
+            BoxShadow(
+              color: Colors.white.withValues(alpha: 0.08),
+              blurRadius: 2,
+              offset: const Offset(0, -2),
             ),
           ],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: Colors.white, size: 28),
-            const SizedBox(width: 12),
+            Icon(icon, color: Colors.white, size: 30),
+            const SizedBox(width: 14),
             Text(
               label,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 20,
+                fontSize: 21,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1,
+                letterSpacing: 1.2,
               ),
             ),
           ],
