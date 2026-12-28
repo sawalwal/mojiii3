@@ -14,7 +14,7 @@ void main() {
       await tester.pump();
 
       final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
-      expect(scaffold.backgroundColor, const Color(0xFF1a1a2e));
+      expect(scaffold.backgroundColor, const Color(0xFF24152F));
     });
 
     testWidgets('uses SafeArea', (tester) async {
