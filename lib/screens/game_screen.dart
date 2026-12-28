@@ -122,7 +122,11 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
 
   int _score = 0;
   int _movesUsed = 0;
-  int get _movesRemaining => widget.saveState?.bonusMoves ?? 0;
+  // Level mode uses the move limit defined by the level.
+  // Free mode uses the rechargeable bonus-move balance.
+  int get _movesRemaining => _isLevelMode
+      ? (_levelConfig!.moveLimit - _movesUsed).clamp(0, _levelConfig!.moveLimit)
+      : (widget.saveState?.bonusMoves ?? 0);
   int _gemsCollected = 0;
   int _obstaclesDestroyed = 0;
   Map<GemType, int> _gemsCollectedByType = {};
@@ -395,7 +399,8 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     // Apply the swap.
     _board.swap(a, b);
     _movesUsed++;
-    if (!_isFarmingMode && _movesRemaining > 0) {
+    // Only free mode consumes rechargeable bonus moves.
+    if (!_isLevelMode && !_isFarmingMode && _movesRemaining > 0) {
       final saveState = widget.saveState;
       if (saveState != null) {
         saveState.bonusMoves = (saveState.bonusMoves - 1).clamp(0, saveState.maxBonusMoves);
@@ -1776,7 +1781,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
                       Text(
                         _isFarmingMode
                             ? '\u221E'
-                            : '$_movesRemaining/${widget.saveState?.maxBonusMoves ?? 60}',
+                            : '$_movesRemaining/${_isLevelMode ? _levelConfig!.moveLimit : (widget.saveState?.maxBonusMoves ?? 60)}',
                         style: TextStyle(
                           color: _isFarmingMode
                               ? Colors.amberAccent
