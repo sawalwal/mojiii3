@@ -589,34 +589,18 @@ class _MainMenuScreenState extends State<MainMenuScreen>
           },
         ),
         const SizedBox(height: 16),
-        Stack(
-          children: [
-            Text(
-              'Mojiii3',
-              style: TextStyle(
-                fontSize: 49,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 3,
-                foreground: Paint()
-                  ..style = PaintingStyle.stroke
-                  ..strokeWidth = 3
-                  ..color = const Color(0xFF321B69),
-              ),
-            ),
-            const Text(
-              'Mojiii3',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 49,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 3,
-                shadows: [
-                  Shadow(color: Color(0xFFB34DFF), blurRadius: 22),
-                  Shadow(color: Color(0xFF7C4DFF), blurRadius: 36),
-                ],
-              ),
-            ),
-          ],
+        const Text(
+          'Mojiii3',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 48,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 4,
+            shadows: [
+              Shadow(color: Color(0xFFB34DFF), blurRadius: 22),
+              Shadow(color: Color(0xFF7C4DFF), blurRadius: 36),
+            ],
+          ),
         ),
         const SizedBox(height: 5),
         const Text(
