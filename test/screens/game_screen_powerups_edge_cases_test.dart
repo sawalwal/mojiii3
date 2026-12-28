@@ -53,6 +53,33 @@ void main() {
       expect(saveState.powerUpCount('powerup_extra_moves'), 0);
     });
 
+    testWidgets('mega moves adds 60 to movesRemaining in level mode',
+        (tester) async {
+      final saveState = SaveState(bonusMoves: 0);
+      saveState.addPowerUp('powerup_mega_moves', count: 1);
+      final config = const LevelGenerator().generate(1);
+      final key = GlobalKey<GameScreenState>();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: GameScreen(
+            key: key,
+            levelConfig: config,
+            saveState: saveState,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final initialMoves = key.currentState!.movesRemaining;
+
+      await tester.tap(find.byKey(const Key('powerup_mega_moves_btn')));
+      await tester.pumpAndSettle();
+
+      expect(key.currentState!.movesRemaining, initialMoves + 60);
+      expect(saveState.powerUpCount('powerup_mega_moves'), 0);
+    });
+
     testWidgets('using all power-ups shows x0 count', (tester) async {
       final saveState = SaveState();
       saveState.addPowerUp('powerup_extra_moves', count: 1);

@@ -36,7 +36,7 @@ void main() {
       expect(find.text('Restart'), findsOneWidget);
     });
 
-    testWidgets('displays moves from saveState bonusMoves', (tester) async {
+    testWidgets('displays level move limit instead of bonusMoves', (tester) async {
       final config = const LevelGenerator().generate(1);
       final saveState = SaveState(bonusMoves: 25);
 
@@ -45,8 +45,8 @@ void main() {
       );
       await tester.pump();
 
-      // Moves come from saveState.bonusMoves, displayed as "XX/60".
-      expect(find.textContaining('25/'), findsOneWidget);
+      // Level mode displays the configured level move limit.
+      expect(find.textContaining('${config.moveLimit}/'), findsOneWidget);
     });
 
     testWidgets('shows objective HUD for score objective', (tester) async {

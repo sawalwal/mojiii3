@@ -122,10 +122,13 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
 
   int _score = 0;
   int _movesUsed = 0;
-  // Level mode uses the move limit defined by the level.
+  int _extraMovesInLevel = 0;
+
+  // Level mode uses its level limit plus earned extra moves.
   // Free mode uses the rechargeable bonus-move balance.
   int get _movesRemaining => _isLevelMode
-      ? (_levelConfig!.moveLimit - _movesUsed).clamp(0, _levelConfig!.moveLimit)
+      ? (_levelConfig!.moveLimit + _extraMovesInLevel - _movesUsed)
+          .clamp(0, _levelConfig!.moveLimit + _extraMovesInLevel)
       : (widget.saveState?.bonusMoves ?? 0);
   int _gemsCollected = 0;
   int _obstaclesDestroyed = 0;
@@ -242,6 +245,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         gemTypeCount: _isLevelMode ? _levelConfig!.gemTypeCount : 6));
     _score = 0;
     _movesUsed = 0;
+    _extraMovesInLevel = 0;
     _gemsCollected = 0;
     _obstaclesDestroyed = 0;
     _gemsCollectedByType = {};
@@ -1353,24 +1357,34 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
   /// Maximum moves allowed (from save state or fallback).
   int get _maxMoves => widget.saveState?.maxBonusMoves ?? 60;
 
-  /// Use the Extra Moves power-up: adds up to 20 moves (capped at max).
+  /// Adds 20 moves in level mode, or up to the maximum in free mode.
   void _useExtraMoves() {
     if (_processing || _levelEnded) return;
     final saveState = widget.saveState;
     if (saveState == null || !saveState.usePowerUp(powerUpExtraMoves)) return;
     setState(() {
-      saveState.bonusMoves = (saveState.bonusMoves + 20).clamp(0, _maxMoves);
+      if (_isLevelMode) {
+        _extraMovesInLevel += 20;
+      } else {
+        saveState.bonusMoves =
+            (saveState.bonusMoves + 20).clamp(0, _maxMoves);
+      }
     });
     widget.onPowerUpUsed?.call();
   }
 
-  /// Use the Mega Moves power-up: adds up to 60 moves (capped at max).
+  /// Adds 60 moves in level mode, or up to the maximum in free mode.
   void _useMegaMoves() {
     if (_processing || _levelEnded) return;
     final saveState = widget.saveState;
     if (saveState == null || !saveState.usePowerUp(powerUpMegaMoves)) return;
     setState(() {
-      saveState.bonusMoves = (saveState.bonusMoves + 60).clamp(0, _maxMoves);
+      if (_isLevelMode) {
+        _extraMovesInLevel += 60;
+      } else {
+        saveState.bonusMoves =
+            (saveState.bonusMoves + 60).clamp(0, _maxMoves);
+      }
     });
     widget.onPowerUpUsed?.call();
   }
@@ -1781,7 +1795,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
                       Text(
                         _isFarmingMode
                             ? '\u221E'
-                            : '$_movesRemaining/${_isLevelMode ? _levelConfig!.moveLimit : (widget.saveState?.maxBonusMoves ?? 60)}',
+                            : '$_movesRemaining/${_isLevelMode ? (_levelConfig!.moveLimit + _extraMovesInLevel) : (widget.saveState?.maxBonusMoves ?? 60)}',
                         style: TextStyle(
                           color: _isFarmingMode
                               ? Colors.amberAccent
