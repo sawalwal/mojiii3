@@ -14,11 +14,11 @@ void main() {
       return createTestApp(home: const MainMenuScreen());
     }
 
-    testWidgets('displays Mojiii3 logo text', (tester) async {
+    testWidgets('displays CANDELLA logo text', (tester) async {
       await tester.pumpWidget(createApp());
       await tester.pump();
 
-      expect(find.text('Mojiii3'), findsOneWidget);
+      expect(find.text('CANDELLA'), findsOneWidget);
     });
 
     testWidgets('displays Play button', (tester) async {

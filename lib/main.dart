@@ -163,7 +163,7 @@ class _Match3AppState extends State<Match3App> with WidgetsBindingObserver {
       child: MusicManagerProvider(
         musicManager: _musicManager,
         child: MaterialApp(
-          title: 'Mojiii 3',
+          title: 'CANDELLA',
           debugShowCheckedModeBanner: false,
           theme: ThemeData.dark(useMaterial3: true).copyWith(
             colorScheme: ColorScheme.fromSeed(

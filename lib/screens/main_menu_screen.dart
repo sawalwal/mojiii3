@@ -161,7 +161,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1a1a2e),
+      backgroundColor: const Color(0xFF24152F),
       body: Stack(
         children: [
           // Premium candy-night background
@@ -171,9 +171,9 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0xFF17142F),
-                  Color(0xFF292052),
-                  Color(0xFF151329),
+                  Color(0xFF3B174F),
+                  Color(0xFF762D69),
+                  Color(0xFF24152F),
                 ],
               ),
             ),
@@ -187,7 +187,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
-                  colors: [Color(0x553F51B5), Colors.transparent],
+                  colors: [Color(0x55FF70A6), Colors.transparent],
                 ),
               ),
             ),
@@ -201,7 +201,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
-                  colors: [Color(0x443F267D), Colors.transparent],
+                  colors: [Color(0x44D85BAA), Colors.transparent],
                 ),
               ),
             ),
@@ -295,7 +295,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                     key: const Key('play_button'),
                     icon: Icons.play_arrow_rounded,
                     label: 'Play',
-                    color: const Color(0xFF4CAF50),
+                    color: const Color(0xFFFF5C9A),
                     onTap: () => _navigateTo(const LevelSelectScreen()),
                   ),
                   const SizedBox(height: 16),
@@ -303,7 +303,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                     key: const Key('shop_button'),
                     icon: Icons.store_rounded,
                     label: 'Shop',
-                    color: const Color(0xFFFF9800),
+                    color: const Color(0xFFFFC857),
                     onTap: () => _navigateTo(const ShopScreen()),
                   ),
                   const SizedBox(height: 16),
@@ -311,7 +311,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                     key: const Key('settings_button'),
                     icon: Icons.settings_rounded,
                     label: 'Settings',
-                    color: const Color(0xFF9E9E9E),
+                    color: const Color(0xFF9B7BCE),
                     onTap: () => _navigateTo(const SettingsScreen()),
                   ),
                   const Spacer(flex: 2),
@@ -447,7 +447,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
             gradient: const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF2a1a4e), Color(0xFF1a1a2e)],
+              colors: [Color(0xFF2a1a4e), Color(0xFF24152F)],
             ),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
@@ -461,7 +461,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
               const EmojiText('\u2615', fontSize: 48),
               const SizedBox(height: 16),
               const Text(
-                'Mojiii 3',
+                'CANDELLA',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 22,
@@ -556,8 +556,8 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Color(0xFF49317D),
-                      Color(0xFF211B48),
+                      Color(0xFFB83E83),
+                      Color(0xFF54245F),
                     ],
                   ),
                   border: Border.all(
@@ -566,7 +566,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFB34DFF).withValues(alpha: 0.35),
+                      color: const Color(0xFFFF70A6).withValues(alpha: 0.35),
                       blurRadius: 28,
                       spreadRadius: 3,
                     ),
@@ -590,21 +590,21 @@ class _MainMenuScreenState extends State<MainMenuScreen>
         ),
         const SizedBox(height: 16),
         const Text(
-          'Mojiii3',
+          'CANDELLA',
           style: TextStyle(
             color: Colors.white,
             fontSize: 48,
             fontWeight: FontWeight.bold,
-            letterSpacing: 4,
+            letterSpacing: 1,
             shadows: [
-              Shadow(color: Color(0xFFB34DFF), blurRadius: 22),
+              Shadow(color: Color(0xFFFF70A6), blurRadius: 22),
               Shadow(color: Color(0xFF7C4DFF), blurRadius: 36),
             ],
           ),
         ),
         const SizedBox(height: 5),
         const Text(
-          'MATCH  •  COMBO  •  FUN',
+          'CANDY  •  MATCH  •  MAGIC',
           style: TextStyle(
             color: Color(0xFFFFD76A),
             fontSize: 11,
@@ -632,7 +632,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
       onTap: onTap,
       child: Container(
         width: buttonWidth,
-        padding: const EdgeInsets.symmetric(vertical: 18),
+        padding: const EdgeInsets.symmetric(vertical: 19),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -642,10 +642,10 @@ class _MainMenuScreenState extends State<MainMenuScreen>
               Color.lerp(color, const Color(0xFF171329), 0.28)!,
             ],
           ),
-          borderRadius: BorderRadius.circular(26),
+          borderRadius: BorderRadius.circular(22),
           border: Border.all(
             color: Colors.white.withValues(alpha: 0.20),
-            width: 1.2,
+            width: 1.6,
           ),
           boxShadow: [
             BoxShadow(

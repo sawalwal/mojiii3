@@ -938,7 +938,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         key: const Key('free_mode_game_over_dialog'),
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: const Color(0xFF24152F),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Game Over',
@@ -994,7 +994,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     final lvl = widget.levelNumber ?? 0;
     final storeUrl = await StoreConfig.getStoreUrl();
     final text =
-        'Ich habe Level $lvl in Mojiii 3 geschafft! Probier es auch: $storeUrl';
+        'Ich habe Level $lvl in CANDELLA geschafft! Probier es auch: $storeUrl';
     await Share.share(text);
   }
 
@@ -1065,7 +1065,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: const Color(0xFF24152F),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           won ? 'Congratulations!' : 'Level Failed',
@@ -1501,7 +1501,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1a1a2e),
+        backgroundColor: const Color(0xFF24152F),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Choose a color to destroy',
@@ -1527,7 +1527,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.white24),
+                    border: Border.all(color: const Color(0x66FF70A6)),
                   ),
                   alignment: Alignment.center,
                   child: EmojiText(
@@ -1645,7 +1645,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1a1a2e),
+      backgroundColor: const Color(0xFF24152F),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -1657,7 +1657,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
             height: double.infinity,
           ),
           // Semi-transparent overlay for readability
-          Container(color: const Color(0xAA1a1a2e)),
+          Container(color: const Color(0xCC24152F)),
           // Original UI
           SafeArea(
             child: Stack(
@@ -1683,7 +1683,23 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
 
   Widget _buildHeader() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      margin: const EdgeInsets.fromLTRB(14, 10, 14, 8),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xCC3B174F),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: const Color(0x66FF70A6),
+          width: 1.2,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0x44FF70A6),
+            blurRadius: 16,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
       child: Column(
         children: [
           // Coin display row (if coinBalance is provided)
@@ -2165,15 +2181,31 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
         child: Container(
           margin: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0xFF16213e),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white10),
+            color: const Color(0xFF3B174F),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: const Color(0x99FF70A6),
+              width: 1.6,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0x44FF70A6),
+                blurRadius: 18,
+                spreadRadius: 1,
+                offset: const Offset(0, 4),
+              ),
+              BoxShadow(
+                color: const Color(0x3354215F),
+                blurRadius: 12,
+                offset: const Offset(0, 5),
+              ),
+            ],
           ),
           child: Stack(
             clipBehavior: Clip.none,
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(20),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final boardWidth = constraints.maxWidth;
@@ -2546,7 +2578,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
 
   Widget _buildFooter() {
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -2614,7 +2646,7 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     final shouldExit = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF16213e),
+        backgroundColor: const Color(0xFF3B174F),
         title: const Text(
           'Spiel verlassen?',
           style: TextStyle(color: Colors.white),
@@ -2651,34 +2683,60 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     final colorBombCount = _powerUpCount(powerUpColorBomb);
     final disabled = _processing || _levelEnded;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        _buildPowerUpButton(
-          key: const Key('powerup_extra_moves_btn'),
-          emoji: '\uD83D\uDC8A20',
-          count: extraMovesCount,
-          onTap: disabled || extraMovesCount <= 0 ? null : _useExtraMoves,
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xCC54245F),
+            Color(0xCC3B174F),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
-        _buildPowerUpButton(
-          key: const Key('powerup_mega_moves_btn'),
-          emoji: '\uD83D\uDC8A60',
-          count: megaMovesCount,
-          onTap: disabled || megaMovesCount <= 0 ? null : _useMegaMoves,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: const Color(0x77FF70A6),
+          width: 1.2,
         ),
-        _buildPowerUpButton(
-          key: const Key('powerup_shuffle_btn'),
-          emoji: '\uD83D\uDD00',
-          count: shuffleCount,
-          onTap: disabled || shuffleCount <= 0 ? null : _useShuffle,
-        ),
-        _buildPowerUpButton(
-          key: const Key('powerup_color_bomb_btn'),
-          emoji: '\uD83D\uDCA3',
-          count: colorBombCount,
-          onTap: disabled || colorBombCount <= 0 ? null : _useColorBomb,
-        ),
-      ],
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x33FF70A6),
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildPowerUpButton(
+            key: const Key('powerup_extra_moves_btn'),
+            emoji: '\uD83D\uDC8A20',
+            count: extraMovesCount,
+            onTap: disabled || extraMovesCount <= 0 ? null : _useExtraMoves,
+          ),
+          _buildPowerUpButton(
+            key: const Key('powerup_mega_moves_btn'),
+            emoji: '\uD83D\uDC8A60',
+            count: megaMovesCount,
+            onTap: disabled || megaMovesCount <= 0 ? null : _useMegaMoves,
+          ),
+          _buildPowerUpButton(
+            key: const Key('powerup_shuffle_btn'),
+            emoji: '\uD83D\uDD00',
+            count: shuffleCount,
+            onTap: disabled || shuffleCount <= 0 ? null : _useShuffle,
+          ),
+          _buildPowerUpButton(
+            key: const Key('powerup_color_bomb_btn'),
+            emoji: '\uD83D\uDCA3',
+            count: colorBombCount,
+            onTap: disabled || colorBombCount <= 0 ? null : _useColorBomb,
+          ),
+        ],
+      ),
     );
   }
 
@@ -2689,37 +2747,59 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     VoidCallback? onTap,
   }) {
     final isDisabled = onTap == null;
+
     return GestureDetector(
       key: key,
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: isDisabled
-              ? Colors.white.withValues(alpha: 0.05)
-              : Colors.white.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(20),
+          gradient: isDisabled
+              ? null
+              : const LinearGradient(
+                  colors: [
+                    Color(0xFF9B3D83),
+                    Color(0xFF54245F),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+          color: isDisabled ? const Color(0xFF35243D) : null,
+          borderRadius: BorderRadius.circular(17),
           border: Border.all(
-            color: isDisabled ? Colors.white10 : Colors.amberAccent.withValues(alpha: 0.5),
+            color: isDisabled
+                ? Colors.white12
+                : const Color(0x99FF70A6),
+            width: 1.1,
           ),
+          boxShadow: isDisabled
+              ? null
+              : const [
+                  BoxShadow(
+                    color: Color(0x33FF70A6),
+                    blurRadius: 8,
+                    offset: Offset(0, 3),
+                  ),
+                ],
         ),
-        child: Row(
+        child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               emoji,
               style: EmojiText.emojiStyle(
-                fontSize: 18,
+                fontSize: 19,
                 base: TextStyle(
                   color: isDisabled ? Colors.white38 : null,
                 ),
               ),
             ),
-            const SizedBox(width: 4),
+            const SizedBox(height: 3),
             Text(
               'x$count',
               style: TextStyle(
-                color: isDisabled ? Colors.white24 : Colors.white70,
+                color: isDisabled ? Colors.white30 : Colors.white,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -2738,11 +2818,28 @@ class GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: Colors.white24),
+          gradient: const LinearGradient(
+            colors: [
+              Color(0xFF762D69),
+              Color(0xFF3B174F),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: const Color(0x99FF70A6),
+            width: 1.2,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0x33FF70A6),
+              blurRadius: 10,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
         child: Row(
           children: [

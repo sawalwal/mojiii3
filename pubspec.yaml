@@ -1,5 +1,5 @@
 name: match3
-description: "Mojiii 3 - A free and open source match-3 puzzle game"
+description: "Candella - A colorful candy match-3 puzzle game"
 homepage: https://github.com/casparjones/mojiii3
 repository: https://github.com/casparjones/mojiii3
 issue_tracker: https://github.com/casparjones/mojiii3/issues
@@ -82,5 +82,5 @@ flutter_launcher_icons:
   android: true
   ios: false
   image_path: "assets/icon/app_icon.png"
-  adaptive_icon_background: "#1a1a2e"
+  adaptive_icon_background: "#24152F"
   adaptive_icon_foreground: "assets/icon/app_icon.png"
