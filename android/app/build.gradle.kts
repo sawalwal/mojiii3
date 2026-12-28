@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.urks.match3"
+       applicationId = if (project.findProperty("preview") == "true") "org.urks.match3.preview" else "org.urks.match3"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
